@@ -10,11 +10,11 @@ export const instant = false;
 const navigation = [
   { href: "/dashboard", label: "Overview" },
   { href: "/profiles", label: "Profiles" },
+  { href: "/comments", label: "Posts" },
+  { href: "/feedback", label: "Ratings & votes" },
+  { href: "/prompt-chains", label: "Prompt chains" },
   { href: "/images", label: "Images" },
   { href: "/deleted-posts", label: "Deleted posts" },
-  { href: "/prompt-chains", label: "Prompt chains" },
-  { href: "/comments", label: "AI comments" },
-  { href: "/feedback", label: "Ratings & votes" },
 ];
 
 export default async function PanelLayout({ children }: Readonly<{ children: React.ReactNode }>) {

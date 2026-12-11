@@ -94,6 +94,9 @@ tbody tr:hover { background: hsl(var(--accent)); }
 .comment-list { padding: 0 20px; }
 .comment-item { padding: 16px 0; border-top: 1px solid #eff0f3; }
 .comment-meta { display: flex; justify-content: space-between; margin-bottom: 9px; color: hsl(var(--muted-foreground)); font-size: 12px; }
+.comment-post { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 18px; align-items: start; }
+.comment-post-image { width: 180px; height: 135px; border-radius: 8px; background: hsl(var(--muted)); object-fit: cover; }
+.comment-edit-form { min-width: 0; }
 .comment-edit-form textarea { display: block; }
 .comment-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 9px; }
 .comment-actions > div { display: flex; gap: 13px; }
@@ -175,6 +178,8 @@ tbody tr:hover { background: hsl(var(--accent)); }
   .section-heading { padding: 16px 14px; }
   .comment-form { padding-right: 14px; padding-left: 14px; }
   .comment-list { padding: 0 14px; }
+  .comment-post { grid-template-columns: 1fr; gap: 10px; }
+  .comment-post-image { width: 100%; height: 200px; }
   .deleted-posts-list { padding: 0 14px; }
   .deleted-post { grid-template-columns: 1fr; gap: 10px; }
   .deleted-post-image { width: 100%; height: 200px; }

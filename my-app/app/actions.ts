@@ -84,23 +84,24 @@ export async function updateComment(postId: string, formData: FormData) {
   redirect("/comments?success=updated");
 }
 
-export async function deleteComment(postId: string) {
+export async function deletePost(postId: string) {
   const supabase = await requireSuperadmin();
   const { data, error } = await supabase
     .from("posts")
-    .update({ caption: null })
+    .delete()
     .eq("id", postId)
-    .not("caption", "is", null)
     .select("id")
     .maybeSingle();
   if (error) {
-    console.error("Failed to delete AI caption:", error);
+    console.error("Failed to delete post:", error);
     redirect("/comments?error=delete");
   }
   if (!data) redirect("/comments?error=missing");
   revalidatePath("/comments");
   revalidatePath("/dashboard");
   revalidatePath("/feedback");
+  revalidatePath("/images");
+  revalidatePath("/deleted-posts");
   redirect("/comments?success=deleted");
 }
 
